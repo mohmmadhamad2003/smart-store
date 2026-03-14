@@ -28,7 +28,7 @@ A modern, responsive e-commerce web application built with **Vanilla JavaScript*
 
 ## 🚀 Live Demo
 
-👉 **[View Live Demo](#)** *(Update this link after deployment)*
+👉 **[View Live Demo](https://mohmmadhamad2003.github.io/smart-store/)**
 
 ## 📂 Project Structure
 
@@ -44,7 +44,7 @@ pro_API/
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/YOUR_USERNAME/smart-store.git
+   git clone https://github.com/mohmmadhamad2003/smart-store.git
    ```
 2. Open `index.html` in your browser
 3. Click **"جلب المنتجات"** to load products from the API
@@ -77,4 +77,4 @@ This project is open source and available under the [MIT License](LICENSE).
 
 ---
 
-Built with ❤️ by **[Your Name]**
+Built with ❤️ by **mohmmadhamad2003**
