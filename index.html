@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر إلكتروني - الخبراء</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="container nav-content">
+            <div class="logo">🛍️ متجري</div>
+            <div class="cart-icon-container" id="cart-icon-btn">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cart-count" class="cart-count">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- البانر -->
+    <header class="hero">
+        <div class="container hero-content">
+            <h1>تسوق أحدث المنتجات الذكية</h1>
+            <p>مجلبة مباشرة عبر FakeStore API بتجربة مستخدم عصرية وسلسة.</p>
+            <button id="fetch-btn" class="primary-btn"><i class="fa-solid fa-cloud-arrow-down"></i> جلب المنتجات</button>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="container">
+        <div id="filters-section" class="filters-container" style="display:none;">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="search-input" placeholder="ابحث عن منتج...">
+            </div>
+            <div class="category-filters" id="category-filters">
+                <button class="filter-btn active" data-category="all">الكل</button>
+                <button class="filter-btn" data-category="electronics">إلكترونيات</button>
+                <button class="filter-btn" data-category="jewelery">مجوهرات</button>
+                <button class="filter-btn" data-category="men's clothing">رجالي</button>
+                <button class="filter-btn" data-category="women's clothing">نسائي</button>
+            </div>
+        </div>
+
+        <div id="loader" style="display:none;">
+            <div class="spinner"></div>
+            <p>جاري تحميل المنتجات من الخادم...</p>
+        </div>
+
+        <div id="products-grid" class="grid">
+            <div style="text-align: center; grid-column: 1 / -1; padding: 40px; color: var(--text-muted);">
+                اضغط على زر "جلب المنتجات" بالأعلى لتبدأ التسوق!
+            </div>
+        </div>
+    </main>
+
+    <!-- الغطاء الخلفي الموحد -->
+    <div id="overlay" class="overlay"></div>
+
+    <!-- سلة المشتريات -->
+    <div id="cart-sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h2>سلة المشتريات <i class="fa-solid fa-basket-shopping"></i></h2>
+            <button class="close-btn" onclick="closeAllModals()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="sidebar-content" id="cart-items">
+            <div class="empty-cart">السلة فارغة حالياً</div>
+        </div>
+        <div class="sidebar-footer">
+            <div class="cart-total">
+                <span>الإجمالي:</span>
+                <span id="cart-total-price">$0.00</span>
+            </div>
+            <button id="checkout-btn" class="success-btn w-100" disabled>إتمام الطلب والدفع <i class="fa-solid fa-credit-card"></i></button>
+        </div>
+    </div>
+
+    <!-- نافذة الدفع -->
+    <div id="payment-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>تفاصيل الدفع 🔒</h2>
+                <button class="close-btn" onclick="closeAllModals()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="payment-form">
+                    <div class="input-group">
+                        <label>الاسم على البطاقة</label>
+                        <input type="text" placeholder="مثال: أحمد محمد" required>
+                    </div>
+                    <div class="input-group">
+                        <label>رقم البطاقة</label>
+                        <input type="text" placeholder="**** **** **** ****" required maxlength="19">
+                    </div>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>تاريخ الانتهاء</label>
+                            <input type="text" placeholder="MM/YY" required maxlength="5">
+                        </div>
+                        <div class="input-group">
+                            <label>CVV</label>
+                            <input type="text" placeholder="123" required maxlength="3">
+                        </div>
+                    </div>
+                    <button type="submit" class="primary-btn w-100 mt-20">تأكيد الدفع (<span id="payment-total">$0.00</span>)</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة تفاصيل المنتج -->
+    <div id="product-details-modal" class="modal modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>تفاصيل المنتج</h2>
+                <button class="close-btn" onclick="closeAllModals()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body product-details-body">
+                <div class="details-image-container">
+                    <img id="details-img" src="" alt="Product Image">
+                </div>
+                <div class="details-info">
+                    <div id="details-category" class="product-category"></div>
+                    <h3 id="details-title" class="details-title"></h3>
+                    <div class="details-rating">
+                        <i class="fa-solid fa-star"></i> <span id="details-rate"></span>
+                        <span class="reviews-count">(<span id="details-count"></span> تقييم)</span>
+                    </div>
+                    <p id="details-description" class="details-description"></p>
+                    <div class="details-footer">
+                        <span id="details-price" class="product-price"></span>
+                        <button id="details-add-btn" class="primary-btn"><i class="fa-solid fa-cart-plus"></i> إضافة للسلة</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
